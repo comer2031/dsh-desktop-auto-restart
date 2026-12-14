@@ -221,6 +221,7 @@ test('UI 端点门禁：缺自定义头 / 非回环 / 跨源 / 代理头 一律 
   const h = harness(cfg())
   mod.apply(h.ctx, h.config)
   assert.equal(h.seen.routes.length, 1)
+  assert.equal(h.seen.routes[0].auth, 'anonymous', '0.2.2-rc.2 起路由默认要求认证，本插件靠自带门禁，必须显式声明匿名')
   const handler = h.seen.routes[0].handler
   for (const [label, r] of [
     ['缺头', req('POST', '/dsh-restart/api/restart', '{}', {})],

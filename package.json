@@ -1,6 +1,6 @@
 {
   "name": "dsh-desktop-auto-restart",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "DSH 桌面端（Windows）重启插件：从侧边栏按钮或默认关闭的模型工具重启宿主，重启后按会话原有预设自动唤醒；宿主繁忙时拒绝重启。",
   "type": "module",
   "main": "lib/index.js",
@@ -18,9 +18,9 @@
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.0",
     "@deepseek-ai/schemastery": "^3.0.0",
-    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-session": ">=0.2.0-rc.1 <0.3.0-0",
-    "@deepseek-ai/dsh-host-webserver": ">=0.2.0-rc.1 <0.3.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-session": ">=0.2.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.2.0-rc.1 <0.4.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -47,11 +47,12 @@
       "platform": "web"
     },
     "compatibility": {
-      "dsh": ">=0.2.0-rc.1",
+      "dsh": ">=0.2.0-rc.1 <0.4.0-0",
       "dshReleases": {
         "0.2.0-rc.2": "compatible",
         "0.2.1-rc.1": "compatible",
-        "0.2.1-rc.2": "compatible"
+        "0.2.1-rc.2": "compatible",
+        "0.3.0-rc.2": "compatible"
       }
     }
   },
@@ -73,7 +74,7 @@
       ]
     },
     "compatibility": {
-      "dsh": ">=0.2.0-rc.1",
+      "dsh": ">=0.2.0-rc.1 <0.4.0-0",
       "node": ">=22"
     }
   },
@@ -98,6 +99,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": ">=0.2.0-rc.1 <0.4.0-0"
   }
 }

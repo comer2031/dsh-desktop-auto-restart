@@ -6,8 +6,9 @@
 
 ## 兼容性
 
-**只支持 Windows 上的 DSH 桌面端**（那个 Electron App），宿主版本 ≥ 0.2.0-rc.1（peerDependencies 声明；0.2.1-rc.1 实测）。
+**只支持 Windows 上的 DSH 桌面端**（那个 Electron App），宿主版本 ≥ 0.2.0-rc.1 且 < 0.4.0（`engines.dsh` 声明；0.2.1-rc.1 实测过，0.3.0-rc.2 已重新加载并实测设置面板读取）。
 
+- **DSH 0.2.2-rc.2 起 WebServer 路由默认要求 Token 认证**：本插件的同源 Web 路由显式声明 `auth: 'anonymous'`，继续靠自带的回环地址 / 自定义请求头 / 同源门禁防护，不依赖页面的 Token Cookie。
 - 重启脚本靠 PowerShell + WMI 分离进程、靠 user32 伪造系统会话结束 —— 非 Windows 平台没有这套东西。
 - 非桌面形态（例如浏览器版）没有可重启的 App：脚本要么报「找不到宿主进程」，要么因 exe 不在安装目录而**拒绝操作**（退出码 4），不会误杀。
 - 插件自己在非 Windows 平台会直接拒绝重启，不会半途而废、也不会静默失败。
